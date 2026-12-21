@@ -1,0 +1,1 @@
+Additional exploratory replication chosen after E6 pilot and before E6 replication outcomes. Use all 17 remaining eligible HumanEval and first 20 remaining sanitised MBPP tasks under existing rule. Compare D0 and E6, same seed, same three models. Do not pool with E7 due to different tasks. No further strategy selection on this split.

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -eu
+cd ~/agent_office_phong/e5
+phase=$1
+m=$2
+root=$PWD/out/$phase-$m
+mkdir -p "$root"
+F='AO_CLI_R7=0,AO_CLI_CHECK_DIGEST=1,AO_CLI_LS_EMPTY_DOT=1,AO_CLI_DEVNULL_OK=1'
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --pids-limit 100 --memory 3g --cpus 3 --read-only --tmpfs /tmp:exec,size=512m \
+ -v /usr:/usr:ro -v "$PWD/../rlvenv:/venv:ro" -v "$PWD/../ao_r9/orchestrator:/app/orchestrator:ro" \
+ -v "$PWD/../large_cb7/adapter.py:/app/adapter.py:ro" -v "$PWD/campaign.py:/app/campaign.py:ro" \
+ -v "$PWD/../large_cb7/socket:/socket:ro" -v "$PWD/$phase.jsonl:/app/tasks.jsonl:ro" \
+ --mount "type=bind,src=$root,dst=/out" -w /app -e HOME=/tmp -e AO_OLLAMA_URL=http://127.0.0.1:21680 -e AO_CLI_SEED=42 -e AO_CLI_TEMPERATURE=0 -e AO_CLI_SANDBOX=off cb7-min:local \
+ /bin/bash -c 'socat TCP-LISTEN:21680,reuseaddr,fork UNIX-CONNECT:/socket/api & sleep .3; exec /venv/bin/python -u campaign.py "$@"' _ \
+ --model "$m" --tasks-file tasks.jsonl --only harness --harness-arm "D0:$F" --harness-arm "E5:$F,AO_E5=1" --workdir /out/work --out /out/results.json >"$root/run.log" 2>&1
+bash gradebox "$phase" "$m" >"$root/grades.tmp"
+mv "$root/grades.tmp" "$root/grades.jsonl"

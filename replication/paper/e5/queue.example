@@ -1,0 +1,22 @@
+#!/bin/bash
+set -eu
+cd ~/agent_office_phong/e5
+exec 9>queue.lock
+flock -n 9 || exit 1
+while systemctl --user is-active --quiet large-study; do sleep 20; done
+export OLLAMA_HOST=127.0.0.1:21680
+for phase in pilot eval; do
+ for m in llama3.1:8b mistral-nemo:12b gemma3:12b; do
+   sha256sum -c --quiet frozen
+   (cd ../large_cb7; python3 gate.py "$m") || { echo "$m failed arithmetic screen"; continue; }
+   root=out/$phase-$m
+   if [ "$phase" = eval ]; then
+     python3 assess.py out/pilot-"$m"/grades.jsonl pilot || { echo "$m pilot needs review"; continue; }
+   fi
+   if [ ! -s "$root/grades.jsonl" ]; then
+     bash job "$phase" "$m" || { echo "$m $phase job failed"; continue; }
+   fi
+   python3 assess.py "$root/grades.jsonl" "$phase" || echo "review $root"
+   ollama stop "$m" || true
+ done
+done

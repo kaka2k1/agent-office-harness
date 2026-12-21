@@ -1,0 +1,42 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/agent_office_phong/e6
+exec 9>study.lock
+flock -n 9 || exit 1
+mkdir -p grades
+models=(llama3.1:8b mistral-nemo:12b gemma3:12b)
+export OLLAMA_HOST=127.0.0.1:21680
+one() {
+  local phase=$1 model=$2 arm=$3
+  local target="grades/$phase-$model-$arm.jsonl"
+  sha256sum --quiet -c initial.lock
+  sha256sum --quiet -c study.lockfiles
+  if [[ ! -s "$target" ]]; then
+    if [[ "$arm" == D0 ]]; then
+      bash baseline "$phase" "$model"
+    else
+      bash generate "$phase" "$model" "$arm" || bash generate "$phase" "$model" "$arm"
+    fi
+    bash gradebox "$phase" "$model" "$arm" >"$target.tmp"
+    mv "$target.tmp" "$target"
+  fi
+  python3 select_arm.py check "$phase" "$model" "$arm"
+}
+while systemctl --user is-active --quiet e6-initial; do sleep 10; done
+for m in "${models[@]}"; do
+  one pilot "$m" D0
+  one pilot "$m" E6
+  one pilot "$m" E7
+done
+arm=$(python3 select_arm.py D0 E6 E7)
+if [[ $arm == extend ]]; then
+  for m in "${models[@]}"; do one pilot "$m" E8; done
+  arm=$(python3 select_arm.py D0 E6 E7 E8)
+fi
+echo "Selected $arm"
+for m in "${models[@]}"; do
+  one eval "$m" D0
+  one eval "$m" "$arm"
+  ollama stop "$m" || true
+done
+date -Is >finished

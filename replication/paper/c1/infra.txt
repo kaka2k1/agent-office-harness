@@ -1,0 +1,14 @@
+2026-12-21T13:27:17+07:00 stopped attempt 1: llama3.1 D0 loaded mostly on CPU because production qwen4 llama-server woke at 13:13 and held both GPUs; removed out/43-llama3.1:8b (2 tasks, ungraded) and restart when qwen4 sleeps
+2026-12-21T13:28:09+07:00 waiting for GPU (max used 11682 MiB) before llama3.1:8b
+2026-12-21T13:30:09+07:00 waiting for GPU (max used 11682 MiB) before llama3.1:8b
+2026-12-21T13:32:09+07:00 waiting for GPU (max used 11682 MiB) before llama3.1:8b
+2026-12-21T13:34:09+07:00 waiting for GPU (max used 11682 MiB) before llama3.1:8b
+2026-12-21T13:34:39+07:00 stopped agent-office-qwen4-llama.service at user request to finish C1; restart: systemctl --user start agent-office-qwen4-llama.service
+2026-12-21T13:36:15+07:00 llama3.1:8b resident on GPU
+2026-12-21T14:12:11+07:00 llama3.1:8b resident on GPU
+2026-12-21T14:28:04+07:00 mistral-nemo:12b resident on GPU
+2026-12-21T15:08:04+07:00 mistral-nemo:12b resident on GPU
+2026-12-21T15:22:37+07:00 gemma3:12b resident on GPU
+2026-12-21T16:21:13+07:00 gemma3:12b E7 mb237: Ollama returned HTTP 500 on every attempt (deterministic); recorded as failed generation (not accepted, stub code). Sensitivity without mb237 to be reported.
+2026-12-21T16:35:27+07:00 gemma3:12b resident on GPU
+2026-12-21T16:58:25+07:00 C1 finished; restarted agent-office-qwen4-llama.service

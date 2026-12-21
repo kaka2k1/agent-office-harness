@@ -1,0 +1,37 @@
+--- a/agent_office/orchestrator/cli_agent.py
++++ b/agent_office/orchestrator/cli_agent.py
+@@ -2529,17 +2529,19 @@
+                 event["root_message"] = messages[1] if len(messages) > 1 else None
+             _append_transcript(event)
+ 
++        def _read_span(args: dict) -> tuple:
++            return (str(args.get("path") or ""), args.get("offset"), args.get("limit"), args.get("end"))
++
+         def _exec_tool(name: str, args: dict) -> tuple[bool, str, bool]:
+             nonlocal latest_diag, thin_answer_warned, grounding_warned, tests_warned, empty_data_warned, red_tests_warned, missing_out_warned, final_answer, final_limitations, final_self_review, verified_done, schema_retries
+             nonlocal spec_blocks, r10_caveat_blocked
+ 
+             if name == "read_file":
+-                rk = (str(args.get("path") or ""), args.get("offset"), args.get("limit"), args.get("end"))
+-                reread[rk] = reread.get(rk, 0) + 1
+-                if reread[rk] >= 3 and os.environ.get("AO_CLI_REREAD_GUARD", "1") != "0":
++                rk = _read_span(args)
++                if reread.get(rk, 0) >= 2 and os.environ.get("AO_CLI_REREAD_GUARD", "1") != "0":
+                     # matrix 15/12: after compaction the model re-read README.md ~15 times instead of answering
+                     return False, json.dumps({"ok": False, "error": (
+-                        f"Đã đọc `{rk[0]}` (cùng đoạn) {reread[rk] - 1} lần. Không đọc lại nữa: dùng những gì đã biết "
++                        f"Đã đạt giới hạn đọc `{rk[0]}` (cùng đoạn) {reread[rk]} lần. Không đọc lại nữa: dùng những gì đã biết "
+                         "để tiếp tục, ghi ý chính bằng todo_write nếu sợ mất ngữ cảnh, hoặc trả lời/finish ngay.")},
+                         ensure_ascii=False), False
+             if name == "read_file" and dedup_on:
+@@ -3277,6 +3279,10 @@
+                     messages.append({"role": "tool", "name": t_name, "content": obs})
+                     _append_transcript({"type": "tool_result", "turn": turns_completed, "name": t_name, "content": obs})
+                     self._emit_step(f"[tool] t{turns_completed} {t_name} ok={ok} {'' if ok else obs[:160]}")
++                    if t_name == "read_file" and ok:
++                        # Failed reads provide no content. Keep their errors stable for the stuck detector.
++                        span = _read_span(_t_args)
++                        reread[span] = reread.get(span, 0) + 1
+                     if dedup_on and t_name == "read_file" and ok and '"unchanged": true' not in obs[:200]:
+                         key = _read_key(_t_args)
+                         sha = (state.read_snapshots.get(key[0]) or {}).get("sha256") if key else None

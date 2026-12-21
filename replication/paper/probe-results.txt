@@ -1,0 +1,6 @@
+Counter({'hidden_pass': 209, 'hidden_fail': 24, 'original_fail_and_probe_pass': 21, 'absent': 6, 'hidden_timeout': 1, 'original_pass_and_probe_fail': 0})
+Survivors checked by probes Counter({'pass': 10, 'fail': 4})
+b7-tlv-packets 41.7.0.Lt fail
+b7-f-class-waitlist 6.11.0.Lt fail
+b7-f-vaccine-schedule 76.31.0.Gt fail
+b7-s-hull 66.40.1.LtE fail

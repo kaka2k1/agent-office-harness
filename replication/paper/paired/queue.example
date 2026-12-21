@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/agent_office_phong/paired
+exec 9>lock
+flock -n 9 || exit 0
+export OLLAMA_HOST=127.0.0.1:21680
+for seed in 42 43 44; do
+ for m in llama3.1:8b mistral-nemo:12b gemma3:12b; do
+  for a in D0 E7 G R E6; do
+    sha256sum --quiet -c manifest
+    target=grades/$seed-$m-$a.jsonl
+    if [[ ! -s "$target" ]]; then
+      if [[ $seed == 42 && ( $a == D0 || $a == E6 ) ]]; then
+        test -s "out/$seed-$m/results.json"
+      elif [[ $a == D0 ]]; then
+        bash baseline "$seed" "$m"
+      elif [[ $a != G ]]; then
+        bash generate "$seed" "$m" "$a"
+      fi
+      bash gradebox "$seed" "$m" "$a" >"$target.tmp"
+      mv "$target.tmp" "$target"
+    fi
+    python3 check.py "$seed" "$m" "$a"
+  done
+  ollama stop "$m" || true
+ done
+done
+date -Is >finished

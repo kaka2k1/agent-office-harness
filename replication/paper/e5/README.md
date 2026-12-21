@@ -1,0 +1,12 @@
+# E5 evidence and repair study
+The development audit uses CB7. All three transfer arms use the same frozen JSON adapter as the earlier small-server experiment. D0 and E5 alternate task order within model. E5 changes the instruction and check command and requires red then green evidence in fresh directories on the seed and final code with a frozen public test. Verification remains conditional on the agent receipt. The withheld evaluation runs after inference in another container. A public pass is insufficient to demonstrate semantic correctness.
+
+Sources
+- https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz
+- https://raw.githubusercontent.com/google-research/google-research/master/mbpp/sanitized-mbpp.json
+
+Run prepare.py with these two files in order. It verifies the input hashes. Run validate.py only in a disposable sandbox without network. Save stdout as validation then use split.py to regenerate pilot.jsonl and eval.jsonl. Seed 20261220 fixes order. Exclude examples without usable doctests or sufficient assertions and examples failing the reference/stub checks. The first four eligible items per benchmark are pilot only. The next twenty per benchmark are exploratory paired evaluation only. These public datasets may be contaminated. MBPP hides all but the first assertion. HumanEval exposes prompt doctests. This is not a standard leaderboard evaluation.
+
+The queue script is a lab-specific launcher for the ao_r9 harness on ubuntu-ts. Its Docker image and paths depend on that host. The adapter, tasks, test scripts and harness hashes are pinned before inference. Agent receives only prompts and public tests. Never execute generated code outside isolation. Outputs are stored under out/PHASE-MODEL. Raw harness grade is a pending placeholder. Only grades.jsonl from gradebox is valid. Exit 2 counts as failure to supply an importable solution and should be audited. Any timeout or infrastructure error requires review. Exclude no completed trial on correctness grounds.
+
+Report paired accepted passes, hidden passes, false acceptances, costs and discordance by suite and model. The unit is a task. One seed is exploratory. No inference of equivalence or target journal quality. E5 combines prompting, strict checks and gating. To isolate the last component compare raw and accepted in E5 rows. Never infer an improvement solely from a lower false acceptance count if accepted passes are lost.

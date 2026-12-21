@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/agent_office_phong/e6-rep
+exec 9>study.lock
+flock -n 9 || exit 1
+mkdir -p grades out
+while systemctl --user is-active --quiet e6-study; do sleep 20; done
+test -s ../e6/finished
+export OLLAMA_HOST=127.0.0.1:21680
+for m in llama3.1:8b mistral-nemo:12b gemma3:12b; do
+ for arm in D0 E6; do
+    sha256sum -c --quiet followup.lock
+    target=grades/eval-$m-$arm.jsonl
+    if [[ ! -s "$target" ]]; then
+      if [[ $arm == D0 ]]; then
+        bash baseline eval "$m"
+      else
+        bash generate eval "$m" E6 || bash generate eval "$m" E6
+      fi
+      bash gradebox eval "$m" "$arm" >"$target.tmp"
+      mv "$target.tmp" "$target"
+    fi
+    python3 select_arm.py check eval "$m" "$arm"
+ done
+ ollama stop "$m" || true
+done
+date -Is >finished

@@ -1,0 +1,29 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/agent_office_phong/overnight-e9
+exec 9>night.lock
+flock -n 9 || exit 0
+test ! -f finished || exit 0
+sha256sum -c --quiet manifest
+export OLLAMA_HOST=127.0.0.1:21680
+models=(llama3.1:8b mistral-nemo:12b gemma3:12b)
+run_one(){
+  local phase=$1 m=$2 a target
+  shift 2
+  sha256sum -c --quiet manifest
+  bash generate "$phase" "$m" review
+  for a in "$@"; do
+    target="grades/$phase-$m-$a.jsonl"
+    if [ ! -s "$target" ]; then
+      bash gradebox "$phase" "$m" "$a" >"$target.tmp"
+      mv "$target.tmp" "$target"
+    fi
+    python3 choose.py "$phase" "$m" "$a"
+  done
+  ollama stop "$m" || true
+}
+for m in "${models[@]}"; do run_one pilot "$m" E7 E9 E10; done
+arm=$(python3 choose.py)
+echo "Selected $arm"
+for m in "${models[@]}"; do run_one eval "$m" E7 "$arm"; done
+date -Is >finished

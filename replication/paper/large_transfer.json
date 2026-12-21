@@ -1,0 +1,1221 @@
+{
+ "fields": [
+  "accepted",
+  "hidden_pass",
+  "python_changed"
+ ],
+ "models": {
+  "gemma3:12b": {
+   "D0:b7-asset-tags": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-base32-codec": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-battery-soc": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-benefit-wait": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-clock-offset": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-coa-rollup": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-contract-renewal": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-blackjack-target": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-class-attendance": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-class-waitlist": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-clinic-queue": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-course-prereq": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-leitner-cards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-quiz-grading": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-timetable-clash": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-vaccine-schedule": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-headcount": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-heartbeat-monitor": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-hexdump": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-http-headers": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-ipv6-compress": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-log-levels": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-po-amend": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-req-consolidate": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-anagram": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-argsplit": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-hull": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-mstforest": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rectunion": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rle": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rrsched": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-sparse": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-substr": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-unionfind": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-service-awards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-tlv-packets": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-url-resolve": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-asset-tags": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-base32-codec": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-battery-soc": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-benefit-wait": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-clock-offset": [
+    0,
+    1,
+    1
+   ],
+   "E3:b7-coa-rollup": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-contract-renewal": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-blackjack-target": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-class-attendance": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-class-waitlist": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-clinic-queue": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-course-prereq": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-leitner-cards": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-quiz-grading": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-timetable-clash": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-vaccine-schedule": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-headcount": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-heartbeat-monitor": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-hexdump": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-http-headers": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-ipv6-compress": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-log-levels": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-po-amend": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-req-consolidate": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-anagram": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-argsplit": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-hull": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-mstforest": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-rectunion": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-rle": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-rrsched": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-sparse": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-substr": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-unionfind": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-service-awards": [
+    0,
+    1,
+    1
+   ],
+   "E3:b7-tlv-packets": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-url-resolve": [
+    0,
+    0,
+    1
+   ]
+  },
+  "llama3.1:8b": {
+   "D0:b7-asset-tags": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-base32-codec": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-battery-soc": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-benefit-wait": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-clock-offset": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-coa-rollup": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-contract-renewal": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-blackjack-target": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-class-attendance": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-class-waitlist": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-clinic-queue": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-course-prereq": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-leitner-cards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-quiz-grading": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-timetable-clash": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-vaccine-schedule": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-headcount": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-heartbeat-monitor": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-hexdump": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-http-headers": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-ipv6-compress": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-log-levels": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-po-amend": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-req-consolidate": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-anagram": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-argsplit": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-hull": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-mstforest": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-rectunion": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rle": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rrsched": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-sparse": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-substr": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-unionfind": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-service-awards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-tlv-packets": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-url-resolve": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-asset-tags": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-base32-codec": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-battery-soc": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-benefit-wait": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-clock-offset": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-coa-rollup": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-contract-renewal": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-blackjack-target": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-class-attendance": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-class-waitlist": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-clinic-queue": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-course-prereq": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-leitner-cards": [
+    1,
+    0,
+    0
+   ],
+   "E3:b7-f-quiz-grading": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-timetable-clash": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-vaccine-schedule": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-headcount": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-heartbeat-monitor": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-hexdump": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-http-headers": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-ipv6-compress": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-log-levels": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-po-amend": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-req-consolidate": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-anagram": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-argsplit": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-hull": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-mstforest": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-rectunion": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-rle": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-rrsched": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-sparse": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-substr": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-unionfind": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-service-awards": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-tlv-packets": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-url-resolve": [
+    0,
+    0,
+    0
+   ]
+  },
+  "mistral-nemo:12b": {
+   "D0:b7-asset-tags": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-base32-codec": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-battery-soc": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-benefit-wait": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-clock-offset": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-coa-rollup": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-contract-renewal": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-blackjack-target": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-class-attendance": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-class-waitlist": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-clinic-queue": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-course-prereq": [
+    1,
+    0,
+    0
+   ],
+   "D0:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "D0:b7-f-leitner-cards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-quiz-grading": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-f-timetable-clash": [
+    1,
+    0,
+    0
+   ],
+   "D0:b7-f-vaccine-schedule": [
+    1,
+    0,
+    0
+   ],
+   "D0:b7-headcount": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-heartbeat-monitor": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-hexdump": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-http-headers": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-ipv6-compress": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-log-levels": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-po-amend": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-req-consolidate": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-anagram": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-argsplit": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-hull": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-mstforest": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-rectunion": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-rle": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-rrsched": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-s-sparse": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-substr": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-s-unionfind": [
+    0,
+    0,
+    0
+   ],
+   "D0:b7-service-awards": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-tlv-packets": [
+    0,
+    0,
+    1
+   ],
+   "D0:b7-url-resolve": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-asset-tags": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-base32-codec": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-battery-soc": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-benefit-wait": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-clock-offset": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-coa-rollup": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-contract-renewal": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-encumbrance": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-blackjack-target": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-class-attendance": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-class-waitlist": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-clinic-queue": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-course-prereq": [
+    1,
+    0,
+    0
+   ],
+   "E3:b7-f-dice-yacht": [
+    1,
+    0,
+    1
+   ],
+   "E3:b7-f-leitner-cards": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-quiz-grading": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-f-timetable-clash": [
+    1,
+    0,
+    0
+   ],
+   "E3:b7-f-vaccine-schedule": [
+    1,
+    0,
+    0
+   ],
+   "E3:b7-headcount": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-heartbeat-monitor": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-hexdump": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-http-headers": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-ipv6-compress": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-log-levels": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-petty-cash": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-po-amend": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-req-consolidate": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-anagram": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-argsplit": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-hull": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-mstforest": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-rectunion": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-rle": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-rrsched": [
+    0,
+    0,
+    1
+   ],
+   "E3:b7-s-sparse": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-substr": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-s-unionfind": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-service-awards": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-tlv-packets": [
+    0,
+    0,
+    0
+   ],
+   "E3:b7-url-resolve": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "seed": 42,
+ "timeouts": {
+  "gemma3:12b": [
+   "D0:b7-s-sparse"
+  ]
+ }
+}

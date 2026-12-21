@@ -1,0 +1,7 @@
+# E6 follow-up
+Use the source data and checksums documented in ../e5/README.md. Recreate the original shuffled pool with prepare.py from E5. Within a disposable network-isolated container make the old E5 pilot and eval JSONL and pool.json available to validate.py. Run it once and save stdout as validation. The split utility expects code/pool.json and validation. Check the two resulting JSONL files against initial.lock. The files named pilot.ids and eval.ids are ordered task identifiers only.
+
+The shell files describe the host-specific Docker and Ollama setup. Generation never mounts the reference pool or withheld tests. The initial launcher records pilot D0, followed by queue for the remaining experiments. Reusing D0 outputs is deliberate. Checkpoints are shared for paired comparisons. Run grading and validation only within an isolated environment. The monitor in the submission uses the E5 inference code with the challenger relabelled internally for identical statistics. E5 scores are never used to estimate E6 effects.
+
+Log total input plus output tokens, including D0 when reused. A same-model test proposal is independent of the candidate text only. It does not constitute external expert evaluation. A pilot success is an engineering decision and is not confirmatory evidence. The final split is consumed once. Do not retune on these tasks.
+The submission archive retains the exact validation source used remotely. The Git copy removes one trailing space on line 10.

@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/agent_office_phong/confirm
+exec 9>lock
+flock -n 9 || exit 0
+export OLLAMA_HOST=127.0.0.1:21680
+seed=43
+OLLAMA=/media/ubuntu/01DAD1BE54173750/agent_office_phong_bin/ollama/bin/ollama
+# Infrastructure guard (added 2026-12-21 13:30 before any graded output): generate only when the
+# model is fully resident on GPU. The production qwen4 server can wake and hold both GPUs.
+ensure_gpu() {
+  while true; do
+    if "$OLLAMA" ps | grep -F "$1" | grep -q '100% GPU'; then return 0; fi
+    "$OLLAMA" stop "$1" >/dev/null 2>&1 || true
+    used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | sort -n | tail -1)
+    if (( used < 3000 )); then
+      curl -fsS -m 300 http://127.0.0.1:21680/api/generate -d "{\"model\":\"$1\",\"prompt\":\"ok\",\"stream\":false,\"options\":{\"num_ctx\":16384,\"num_predict\":1}}" >/dev/null || true
+      if "$OLLAMA" ps | grep -F "$1" | grep -q '100% GPU'; then
+        echo "$(date -Is) $1 resident on GPU" >>infra.log; return 0
+      fi
+    fi
+    echo "$(date -Is) waiting for GPU (max used ${used} MiB) before $1" >>infra.log
+    sleep 120
+  done
+}
+for m in llama3.1:8b mistral-nemo:12b gemma3:12b; do
+  for a in D0 E7 G R E6; do
+    sha256sum --quiet -c manifest
+    target=grades/$seed-$m-$a.jsonl
+    if [[ ! -s "$target" ]]; then
+      [[ $a == G ]] || ensure_gpu "$m"
+      if [[ $a == D0 ]]; then
+        bash baseline "$seed" "$m"
+      elif [[ $a != G ]]; then
+        bash generate "$seed" "$m" "$a"
+      fi
+      bash gradebox "$seed" "$m" "$a" >"$target.tmp"
+      mv "$target.tmp" "$target"
+    fi
+    python3 check.py "$seed" "$m" "$a"
+  done
+  "$OLLAMA" stop "$m" || true
+done
+date -Is >finished

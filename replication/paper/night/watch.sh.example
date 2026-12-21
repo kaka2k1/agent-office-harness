@@ -1,0 +1,28 @@
+#!/bin/bash
+set -eu
+cd ~/agent_office_phong/overnight-e9
+exec 8>watch.lock
+flock -n 8 || exit 0
+if [ -f finished ] || [ "$(date +%s)" -ge "$(cat deadline)" ]; then
+  systemctl --user stop e9-watch.timer || true
+  exit 0
+fi
+launch(){
+  local unit=$1 file=$2 count=0
+  if systemctl --user is-active --quiet "$unit"; then return; fi
+  test ! -s "$unit.count" || count=$(cat "$unit.count")
+  if [ "$count" -ge 3 ]; then echo "Manual review required for $unit" >&2; return 1; fi
+  systemctl --user is-active --quiet large-ollama && systemctl --user is-active --quiet large-bridge || exit 1
+  test "$(df -Pm .|awk 'NR==2{print $4}')" -gt 1024
+  if docker ps --format '{{.Mounts}}' --no-trunc |grep -qE '/(e6-rep|overnight-e9)/out/'; then exit 0; fi
+  systemctl --user reset-failed "$unit" 2>/dev/null || true
+  echo $((count+1)) >"$unit.count"
+  systemd-run --user --unit="$unit" /bin/bash "$file"
+}
+if [ ! -s ../e6-rep/finished ]; then
+  (cd ../e6-rep; sha256sum -c --quiet followup.lock)
+  launch e6-rep "$PWD/../e6-rep/queue"
+else
+  sha256sum -c --quiet manifest
+  launch e9-overnight "$PWD/overnight.sh"
+fi

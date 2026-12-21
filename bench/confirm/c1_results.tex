@@ -1,0 +1,31 @@
+\subsection{Preregistered confirmation on fresh tasks (C1)}\label{sec:c1}
+The paired checks above were exploratory and reused tasks that had already been inspected. We therefore froze a confirmatory plan (C1) before generating any output. C1 excluded all 185 task identifiers used in earlier function-synthesis experiments and took the next 150 eligible sanitised MBPP tasks in the original shuffle order. None of the ten unused HumanEval tasks passed the reference and stub checks. In addition to the withheld MBPP assertions we graded every final module with the EvalPlus MBPP+ suite~\citep{liu2023evalplus}, which adds many generated inputs per task. A run counts as a strict accepted pass if the policy accepted it and it passed both withheld suites. Policy code, models, prompts and the harness were byte-identical to the paired checks. Because earlier seeds 43 and 44 produced identical outcomes at temperature zero, C1 used one seed and treated tasks as the replication unit. The plan fixed three one-sided hypotheses pooled over the three models: one public-failure repair improves on the public-gated agent output (H1, R$-$P$>0$), direct synthesis with repair is non-inferior to R within 5 percentage points (H2, E7$-$R$>-5$), and the boundary-assertion probe lowers the false-acceptance rate (H3, E6$-$R$<0$). We resampled tasks with all three models (10,000 draws) and applied the Holm correction across the three tests.
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{4pt}\caption{C1 outcomes per model on 150 fresh MBPP tasks (one run per task). Strict accepted passes require acceptance and passing both the withheld MBPP assertions and MBPP+. Original-suite accepted passes ignore MBPP+. False accepts and false rejects use the strict oracle. Tokens are input plus output, in thousands; R and E6 include the D0 run they start from.}
+\begin{tabular}{llrrrrrr}\toprule Model & Policy & Strict acc.\ passes & Orig.\ acc.\ passes & Strict passes & False acc. & False rej. & Tokens\\\midrule
+Llama 3.1 8B & D0 & 30 & 30 & 33 & 8 & 3 & 1829.8\\
+Llama 3.1 8B & P & 33 & 35 & 33 & 12 & 0 & 1829.8\\
+Llama 3.1 8B & R & 90 & 100 & 90 & 25 & 0 & 1876.5\\
+Llama 3.1 8B & E6 & 71 & 79 & 94 & 15 & 23 & 1902.9\\
+Llama 3.1 8B & G & 98 & 108 & 98 & 15 & 0 & 35.6\\
+Llama 3.1 8B & E7 & 99 & 111 & 99 & 17 & 0 & 59.5\\
+\addlinespace
+Mistral NeMo 12B & D0 & 59 & 63 & 59 & 12 & 0 & 1728.3\\
+Mistral NeMo 12B & P & 59 & 64 & 59 & 13 & 0 & 1728.3\\
+Mistral NeMo 12B & R & 90 & 105 & 90 & 28 & 0 & 1761.1\\
+Mistral NeMo 12B & E6 & 89 & 103 & 91 & 24 & 2 & 1785.7\\
+Mistral NeMo 12B & G & 80 & 94 & 80 & 21 & 0 & 30.8\\
+Mistral NeMo 12B & E7 & 83 & 99 & 83 & 24 & 0 & 54.2\\
+\addlinespace
+Gemma 3 12B & D0 & 61 & 71 & 61 & 19 & 0 & 1666.8\\
+Gemma 3 12B & P & 61 & 71 & 61 & 17 & 0 & 1666.8\\
+Gemma 3 12B & R & 103 & 122 & 103 & 27 & 0 & 1711.6\\
+Gemma 3 12B & E6 & 93 & 106 & 102 & 18 & 9 & 1740.7\\
+Gemma 3 12B & G & 111 & 129 & 111 & 21 & 0 & 45.5\\
+Gemma 3 12B & E7 & 114 & 132 & 114 & 22 & 0 & 58.9\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering\footnotesize\caption{Preregistered C1 hypotheses, pooled over 450 model--task runs per policy. Differences in percentage points with 95\% task-bootstrap percentile intervals; $p$ values are one-sided bootstrap values against the stated bound, Holm-adjusted across H1--H3.}\begin{tabular}{llrrrrl}\toprule Hypothesis & Contrast & Outcome & Difference & 95\% interval & Holm $p$ & Verdict\\\midrule
+H1 & R$-$P ($>0$) & strict acc.\ pass & +28.9 & [+24.4, +33.3] & 0.0003 & supported\\
+H2 & E7$-$R ($>-5$) & strict acc.\ pass & +2.9 & [-1.6, +7.3] & 0.0004 & supported\\
+H3 & E6$-$R ($<0$) & false accept & -5.1 & [-7.6, -2.9] & 0.0003 & supported\\
+\bottomrule\end{tabular}\end{table}
+Pooled strict accepted-pass rates were D0 33.3\,\%, P 34.0\,\%, R 62.9\,\%, E6 56.2\,\%, G 64.2\,\%, E7 65.8\,\%. Without the one task whose prompt duplicated an earlier task (mb71), the three verdicts were H1 supported (+28.9), H2 supported (+2.7), H3 supported (-5.1). Without the Gemma task whose generation failed with a deterministic server error (mb237, counted as a failed run), they were H1 supported (+28.9), H2 supported (+2.9), H3 supported (-5.1).
