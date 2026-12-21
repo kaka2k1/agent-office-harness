@@ -1,5 +1,9 @@
 # Deterministic Verification-and-Commit Coding Agent Harness (`E3` / `E4_LEAN`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25494444.svg)](https://doi.org/10.5281/zenodo.25494444)
+
+Archived replication package (commit `4c30e7d`): https://doi.org/10.5281/zenodo.25494444
+
 Replication package and source code for the empirical software engineering study of deterministic verification-and-commit coding agent harnesses on local 30B–35B MoE models.
 
 *(Note: For the end-user installable cross-platform CLI tool, see the separate repository [`kaka2k1/agent-office-cli`](https://github.com/kaka2k1/agent-office-cli).)*
